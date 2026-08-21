@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Aing — UI Experiments</title>
+<meta name="description" content="Single-file WebGL and CSS interface experiments. No build step, no framework.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080A;
+  --panel:#0D0D11;
+  --line:rgba(255,255,255,.11);
+  --text:#FFFFFF;
+  --muted:#7C8090;
+  --sodium:#FFD400;
+  --steel:#3D7BFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Chakra Petch',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100%;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);
+          mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle at center,rgba(255,255,255,.35) .5px,transparent .5px);
+  background-size:3px 3px;opacity:.055;
+}
+.glow{position:fixed;width:60vw;height:60vw;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
+.glow.a{top:-24vw;left:-14vw;background:var(--steel);opacity:.10}
+.glow.b{top:-18vw;right:-18vw;background:var(--sodium);opacity:.07}
+
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* ---------- masthead ---------- */
+header{padding:104px 0 68px}
+.eyebrow{
+  display:inline-flex;align-items:center;
+  padding:8px 16px;margin-bottom:30px;
+  transform:skewX(-16deg);
+  border:1px solid rgba(255,212,0,.38);
+  background:rgba(255,212,0,.07);
+}
+.eyebrow span{
+  transform:skewX(16deg);
+  font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--sodium);
+}
+h1{
+  font-family:'Archivo',sans-serif;font-style:italic;font-weight:900;
+  font-variation-settings:'wdth' 112,'wght' 900;
+  font-size:clamp(46px,8.4vw,104px);line-height:.9;letter-spacing:-.025em;
+}
+h1 em{font-style:italic;color:var(--sodium)}
+.lede{
+  margin-top:26px;max-width:56ch;
+  font-size:16px;line-height:1.65;color:var(--muted);font-weight:400;
+}
+.lede b{color:var(--text);font-weight:600}
+
+/* ---------- grid ---------- */
+.section-label{
+  display:flex;align-items:center;gap:18px;
+  margin:22px 0 22px;
+  font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--line)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:20px;
+  padding-bottom:40px;
+}
+.card{
+  display:flex;flex-direction:column;
+  background:var(--panel);
+  border:1px solid var(--line);
+  text-decoration:none;color:inherit;
+  transition:border-color .25s ease, transform .25s ease, background .25s ease;
+}
+.card:hover{border-color:rgba(255,212,0,.5);transform:translateY(-3px);background:#101016}
+.thumb{
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(circle at 50% 52%,rgba(255,212,0,.16),transparent 62%),#06060A;
+  display:grid;place-items:center;
+}
+.thumb::before{
+  content:'';width:52%;aspect-ratio:1;border-radius:50%;
+  border:2px solid var(--sodium);
+  box-shadow:0 0 26px rgba(255,212,0,.55),inset 0 0 26px rgba(255,212,0,.3);
+  opacity:.9;
+}
+.thumb::after{
+  content:'';position:absolute;width:64%;aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.2);
+  animation:spin 26s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card-body{padding:20px 22px 24px}
+.card h2{
+  font-family:'Archivo',sans-serif;font-style:italic;font-weight:900;
+  font-variation-settings:'wdth' 112,'wght' 900;
+  font-size:23px;letter-spacing:-.012em;line-height:1.05;
+}
+.card p{margin-top:11px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{
+  padding:5px 11px;transform:skewX(-16deg);
+  border:1px solid rgba(61,123,255,.4);background:rgba(61,123,255,.09);
+}
+.tag span{
+  display:block;transform:skewX(16deg);
+  font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);
+}
+.open{
+  margin-top:18px;display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--sodium);
+}
+.card:hover .open{gap:13px}
+.open i{font-style:normal;transition:transform .25s ease}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid var(--line);
+  margin-top:20px;padding:34px 0 68px;
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+footer a:hover{color:var(--sodium);border-color:var(--sodium)}
+
+@media (max-width:640px){
+  header{padding:66px 0 46px}
+  .wrap{padding:0 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="glow a"></div>
+<div class="glow b"></div>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span>Single File · No Build Step</span></div>
+    <h1>Interface<br>exper<em>iments</em></h1>
+    <p class="lede">
+      Self-contained interface pieces, each one a <b>single HTML file</b> with no framework and
+      no bundler. Shaders are hand-written GLSL, layout is hand-written CSS, and everything
+      else arrives from a CDN at runtime. Open any of them and read the source.
+    </p>
+  </header>
+
+  <div class="section-label">Live pieces</div>
+
+  <div class="grid">
+
+    <a class="card" href="aura-break/">
+      <div class="thumb"></div>
+      <div class="card-body">
+        <h2>Aura Break</h2>
+        <p>
+          A broadcast fight HUD built around a burning circular charge meter. The ring is one
+          full-screen GLSL fragment shader, not drawn geometry: a signed distance field glowed at
+          three tightnesses, with polar fBm smoke fed back into the distance to make the edge
+          burn. Charges over 8 seconds, detonates a shockwave, loops.
+        </p>
+        <div class="tags">
+          <span class="tag"><span>WebGL</span></span>
+          <span class="tag"><span>GLSL</span></span>
+          <span class="tag"><span>OGL</span></span>
+          <span class="tag"><span>GSAP</span></span>
+        </div>
+        <div class="open">Open piece <i>&rarr;</i></div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    <div>Sam Aing · 2026</div>
+    <div><a href="https://github.com/Sam1983Aing/Sam1983Aing.github.io">Source on GitHub</a></div>
+  </footer>
+</div>
+</body>
+</html>
