@@ -92,10 +92,10 @@ h1 em{font-style:italic;color:var(--sodium)}
   display:flex;flex-direction:column;
   background:var(--panel);
   border:1px solid var(--line);
-  text-decoration:none;color:inherit;
   transition:border-color .25s ease, transform .25s ease, background .25s ease;
 }
 .card:hover{border-color:rgba(255,212,0,.5);transform:translateY(-3px);background:#101016}
+.card-main{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .thumb{
   position:relative;aspect-ratio:16/10;overflow:hidden;
   border-bottom:1px solid var(--line);
@@ -130,12 +130,20 @@ h1 em{font-style:italic;color:var(--sodium)}
   display:block;transform:skewX(16deg);
   font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);
 }
-.open{
-  margin-top:18px;display:inline-flex;align-items:center;gap:8px;
-  font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--sodium);
+.card-foot{
+  display:flex;align-items:center;gap:22px;
+  padding:0 22px 22px;
 }
-.card:hover .open{gap:13px}
-.open i{font-style:normal;transition:transform .25s ease}
+.card-foot a{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  text-decoration:none;transition:gap .25s ease,color .25s ease;
+}
+.card-foot a.live{color:var(--sodium)}
+.card-foot a.live:hover{gap:13px}
+.card-foot a.src{color:var(--muted)}
+.card-foot a.src:hover{color:var(--steel)}
+.card-foot i{font-style:normal}
 
 /* ---------- footer ---------- */
 footer{
@@ -175,7 +183,8 @@ footer a:hover{color:var(--sodium);border-color:var(--sodium)}
 
   <div class="grid">
 
-    <a class="card" href="aura-break/">
+    <article class="card">
+      <a class="card-main" href="https://sam1983aing.github.io/aura-break/">
       <div class="thumb"></div>
       <div class="card-body">
         <h2>Aura Break</h2>
@@ -191,15 +200,19 @@ footer a:hover{color:var(--sodium);border-color:var(--sodium)}
           <span class="tag"><span>OGL</span></span>
           <span class="tag"><span>GSAP</span></span>
         </div>
-        <div class="open">Open piece <i>&rarr;</i></div>
       </div>
-    </a>
+      </a>
+      <div class="card-foot">
+        <a class="live" href="https://sam1983aing.github.io/aura-break/">Open piece <i>&rarr;</i></a>
+        <a class="src" href="https://github.com/Sam1983Aing/aura-break">Source</a>
+      </div>
+    </article>
 
   </div>
 
   <footer>
     <div>Sam Aing · 2026</div>
-    <div><a href="https://github.com/Sam1983Aing/Sam1983Aing.github.io">Source on GitHub</a></div>
+    <div><a href="https://github.com/Sam1983Aing?tab=repositories">Source on GitHub</a></div>
   </footer>
 </div>
 </body>
